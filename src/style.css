@@ -1,1 +1,75 @@
 @import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #050505;
+    color: #22c55e;
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    overflow-x: hidden;
+  }
+}
+
+/* Scanline overlay */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.35)
+  );
+  background-size: 100% 4px;
+}
+
+/* Glitch text animation */
+@keyframes glitch {
+  0%, 100% {
+    text-shadow: -2px 0 #00ff41, 2px 0 #ef4444;
+    transform: translate(0);
+  }
+  20% {
+    text-shadow: 2px 0 #00ff41, -2px 0 #ef4444;
+    transform: translate(-2px, 1px);
+  }
+  40% {
+    text-shadow: -2px 0 #06b6d4, 2px 0 #22c55e;
+    transform: translate(2px, -1px);
+  }
+  60% {
+    text-shadow: 2px 0 #ef4444, -2px 0 #00ff41;
+    transform: translate(-1px, -1px);
+  }
+  80% {
+    text-shadow: -1px 0 #22c55e, 1px 0 #06b6d4;
+    transform: translate(1px, 1px);
+  }
+}
+
+.glitch-hover:hover,
+.glitch-active {
+  animation: glitch 0.35s infinite linear alternate-reverse;
+}
+
+/* Floating subtle movement */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+/* Blinking terminal cursor */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s infinite;
+}
